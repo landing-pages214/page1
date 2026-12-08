@@ -1398,142 +1398,198 @@ footer a:hover {
 }
 
 /* =========================================================
-   MOBILE MENU — COMPLETELY REBUILT
+   MOBILE HAMBURGER MENU — FINAL FIX
 ========================================================= */
 
-.mobile-menu {
-  position:fixed;
-  inset:0;
-  z-index:var(--z-menu);
+let menuIsOpen = false;
 
-  /*
-    Hidden by default.
-    This is intentionally NOT display:none so
-    the animation can work cleanly.
-  */
-  display:flex;
-  align-items:flex-end;
+function openMobileMenu() {
 
-  padding-top:94px;
+  if (menuIsOpen) return;
 
-  background:rgba(12,3,4,.72);
-  backdrop-filter:blur(5px);
-  -webkit-backdrop-filter:blur(5px);
+  menuIsOpen = true;
 
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
+  mobileMenu.classList.add("is-open");
 
-  transition:
-    opacity .3s ease,
-    visibility 0s linear .3s;
+  menuButton.setAttribute(
+    "aria-expanded",
+    "true"
+  );
+
+  menuButton.setAttribute(
+    "aria-label",
+    "Close navigation menu"
+  );
+
+  mobileMenu.setAttribute(
+    "aria-hidden",
+    "false"
+  );
+
+  document.body.classList.add(
+    "mobile-menu-open"
+  );
+
 }
 
-/*
-  OPEN STATE
-*/
-.mobile-menu.is-open {
-  opacity:1;
-  visibility:visible;
-  pointer-events:auto;
 
-  transition:
-    opacity .3s ease,
-    visibility 0s linear 0s;
+function closeMobileMenu() {
+
+  if (!menuIsOpen) return;
+
+  menuIsOpen = false;
+
+  mobileMenu.classList.remove("is-open");
+
+  menuButton.setAttribute(
+    "aria-expanded",
+    "false"
+  );
+
+  menuButton.setAttribute(
+    "aria-label",
+    "Open navigation menu"
+  );
+
+  mobileMenu.setAttribute(
+    "aria-hidden",
+    "true"
+  );
+
+  document.body.classList.remove(
+    "mobile-menu-open"
+  );
+
 }
 
-/*
-  MENU PANEL
-*/
-.mobile-panel {
-  width:100%;
-  max-height:calc(100svh - 94px);
 
-  overflow-y:auto;
-  -webkit-overflow-scrolling:touch;
+function toggleMobileMenu() {
 
-  padding:
-    22px 25px
-    calc(30px + env(safe-area-inset-bottom));
+  if (menuIsOpen) {
+    closeMobileMenu();
+  } else {
+    openMobileMenu();
+  }
 
-  border-radius:25px 25px 0 0;
-
-  background:
-    linear-gradient(
-      145deg,
-      #fffaf0,
-      #f3e7d0
-    );
-
-  color:var(--ink);
-
-  box-shadow:
-    0 -20px 60px rgba(0,0,0,.3),
-    inset 0 1px 0 rgba(255,255,255,.9);
-
-  transform:translateY(100%);
-  transition:
-    transform .4s var(--ease);
 }
 
-.mobile-menu.is-open .mobile-panel {
-  transform:translateY(0);
-}
 
-/*
-  SMALL HANDLE
-*/
-.mobile-panel::before {
-  content:"";
-  display:block;
+/* HAMBURGER BUTTON */
 
-  width:42px;
-  height:4px;
+menuButton.addEventListener(
+  "click",
+  function(event) {
 
-  margin:0 auto 20px;
+    event.preventDefault();
+    event.stopPropagation();
 
-  border-radius:999px;
+    toggleMobileMenu();
 
-  background:rgba(21,19,19,.2);
-}
+  }
+);
 
-/*
-  MOBILE MENU LINKS
-*/
-.mobile-panel a {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
 
-  min-height:60px;
+/* CLOSE WHEN NAVIGATION LINK IS CLICKED */
 
-  padding:13px 0;
+mobileLinks.forEach(function(link) {
 
-  border-bottom:1px solid rgba(21,19,19,.12);
+  link.addEventListener(
+    "click",
+    function() {
+      closeMobileMenu();
+    }
+  );
 
-  font-family:var(--display);
-  font-size:27px;
-  line-height:1;
+});
 
-  text-transform:uppercase;
 
-  transition:
-    color .2s ease,
-    padding-left .2s ease;
-}
+/* CLOSE WHEN BACKGROUND IS CLICKED */
 
-.mobile-panel a::after {
-  content:"→";
-  color:var(--red);
-  font-family:var(--mono);
-  font-size:16px;
-}
+mobileMenu.addEventListener(
+  "click",
+  function(event) {
 
-.mobile-panel a:hover,
-.mobile-panel a:focus {
-  color:var(--red);
-  padding-left:7px;
-}
+    if (event.target === mobileMenu) {
+      closeMobileMenu();
+    }
+
+  }
+);
+
+
+/* DO NOT CLOSE WHEN CLICKING INSIDE PANEL */
+
+mobilePanel.addEventListener(
+  "click",
+  function(event) {
+    event.stopPropagation();
+  }
+);
+
+
+/* ESCAPE KEY */
+
+document.addEventListener(
+  "keydown",
+  function(event) {
+
+    if (
+      event.key === "Escape" &&
+      menuIsOpen
+    ) {
+
+      closeMobileMenu();
+      menuButton.focus();
+
+    }
+
+  }
+);
+
+
+/* CLOSE WHEN RESIZING TO DESKTOP */
+
+window.addEventListener(
+  "resize",
+  function() {
+
+    if (
+      window.innerWidth > 1050 &&
+      menuIsOpen
+    ) {
+
+      closeMobileMenu();
+
+    }
+
+  }
+);
+
+
+/* INITIAL STATE */
+
+menuIsOpen = false;
+
+mobileMenu.classList.remove("is-open");
+
+menuButton.setAttribute(
+  "aria-expanded",
+  "false"
+);
+
+menuButton.setAttribute(
+  "aria-label",
+  "Open navigation menu"
+);
+
+mobileMenu.setAttribute(
+  "aria-hidden",
+  "true"
+);
+
+document.body.classList.remove(
+  "mobile-menu-open"
+);
 
 /* REVEAL */
 .reveal {
@@ -2910,183 +2966,176 @@ updatePageScroll();
 
 
 /* =========================================================
-   MOBILE HAMBURGER MENU
-   THIS IS THE IMPORTANT PART
+   MOBILE MENU — FIXED
 ========================================================= */
 
-let menuIsOpen = false;
+.mobile-menu {
+  position:fixed;
+  inset:0;
+  z-index:var(--z-menu);
 
-function openMobileMenu() {
-  if (menuIsOpen) return;
+  display:flex;
+  align-items:flex-end;
 
-  menuIsOpen = true;
+  padding-top:94px;
 
-  mobileMenu.classList.add("is-open");
+  background:rgba(12,3,4,.78);
 
-  /*
-    aria-expanded tells screen readers and CSS
-    that the hamburger is currently open.
-  */
-  menuButton.setAttribute(
-    "aria-expanded",
-    "true"
-  );
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
 
-  menuButton.setAttribute(
-    "aria-label",
-    "Close navigation menu"
-  );
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
 
-  mobileMenu.setAttribute(
-    "aria-hidden",
-    "false"
-  );
-
-  /*
-    IMPORTANT:
-    We use a UNIQUE body class.
-    We DO NOT use .menu-open anymore.
-  */
-  document.body.classList.add(
-    "mobile-menu-open"
-  );
+  transition:
+    opacity .3s ease,
+    visibility 0s linear .3s;
 }
 
+.mobile-menu.is-open {
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
 
-function closeMobileMenu() {
-  if (!menuIsOpen) return;
-
-  menuIsOpen = false;
-
-  mobileMenu.classList.remove("is-open");
-
-  menuButton.setAttribute(
-    "aria-expanded",
-    "false"
-  );
-
-  menuButton.setAttribute(
-    "aria-label",
-    "Open navigation menu"
-  );
-
-  mobileMenu.setAttribute(
-    "aria-hidden",
-    "true"
-  );
-
-  document.body.classList.remove(
-    "mobile-menu-open"
-  );
+  transition:
+    opacity .3s ease,
+    visibility 0s linear 0s;
 }
 
+.mobile-panel {
+  position:relative;
 
-function toggleMobileMenu() {
-  if (menuIsOpen) {
-    closeMobileMenu();
-  } else {
-    openMobileMenu();
-  }
+  width:100%;
+  max-height:calc(100svh - 94px);
+
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+
+  padding:
+    22px 25px
+    calc(30px + env(safe-area-inset-bottom));
+
+  border-radius:25px 25px 0 0;
+
+  background:linear-gradient(
+    145deg,
+    #fffaf0,
+    #f3e7d0
+  );
+
+  color:var(--ink);
+
+  box-shadow:
+    0 -20px 60px rgba(0,0,0,.3),
+    inset 0 1px 0 rgba(255,255,255,.9);
+
+  transform:translate3d(0,100%,0);
+
+  transition:
+    transform .4s var(--ease);
 }
 
+.mobile-menu.is-open .mobile-panel {
+  transform:translate3d(0,0,0);
+}
 
-/*
-  Hamburger click
-*/
-menuButton.addEventListener(
-  "click",
-  function(event) {
+.mobile-panel::before {
+  content:"";
+  display:block;
 
-    event.preventDefault();
-    event.stopPropagation();
+  width:42px;
+  height:4px;
 
-    toggleMobileMenu();
+  margin:0 auto 20px;
 
-  }
-);
+  border-radius:999px;
+  background:rgba(21,19,19,.2);
+}
 
+.mobile-panel a {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 
-/*
-  Close when a menu link is clicked.
-*/
-mobileLinks.forEach(
-  function(link) {
+  min-height:60px;
+  padding:13px 0;
 
-    link.addEventListener(
-      "click",
-      function() {
-        closeMobileMenu();
-      }
-    );
+  border-bottom:1px solid rgba(21,19,19,.12);
 
-  }
-);
+  font-family:var(--display);
+  font-size:27px;
+  line-height:1;
+  text-transform:uppercase;
 
+  transition:
+    color .2s ease,
+    padding-left .2s ease;
+}
 
-/*
-  Close when clicking the dark overlay.
-  Clicking inside the white panel does NOT close it.
-*/
-mobileMenu.addEventListener(
-  "click",
-  function(event) {
+.mobile-panel a::after {
+  content:"→";
+  color:var(--red);
+  font-family:var(--mono);
+  font-size:16px;
+}
 
-    if (event.target === mobileMenu) {
-      closeMobileMenu();
-    }
+.mobile-panel a:hover,
+.mobile-panel a:focus {
+  color:var(--red);
+  padding-left:7px;
+}
 
-  }
-);
+body.mobile-menu-open {
+  overflow:hidden;
+  touch-action:none;
+}
 
+/* HAMBURGER ALWAYS ABOVE MENU */
 
-/*
-  Prevent clicks inside panel from bubbling
-  to the overlay.
-*/
-mobilePanel.addEventListener(
-  "click",
-  function(event) {
-    event.stopPropagation();
-  }
-);
+.header {
+  z-index:4000;
+}
 
+.menu-button {
+  position:relative;
+  z-index:4001;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
 
-/*
-  Escape closes the menu.
-*/
-document.addEventListener(
-  "keydown",
-  function(event) {
+.menu-button[aria-expanded="true"] {
+  color:var(--red);
+  background:var(--cream);
+  border-color:var(--red);
+}
 
-    if (
-      event.key === "Escape" &&
-      menuIsOpen
-    ) {
-      closeMobileMenu();
-      menuButton.focus();
-    }
+/* HAMBURGER TO X */
 
-  }
-);
+.menu-button .menu-lines::before,
+.menu-button .menu-lines::after,
+.menu-button .menu-lines span {
+  transition:
+    transform .3s ease,
+    top .3s ease,
+    opacity .2s ease;
+}
 
+.menu-button[aria-expanded="true"] .menu-lines::before {
+  top:7px;
+  transform:rotate(45deg);
+}
 
-/*
-  If the screen becomes desktop-sized while the
-  mobile menu is open, force it closed.
-*/
-window.addEventListener(
-  "resize",
-  function() {
+.menu-button[aria-expanded="true"] .menu-lines span {
+  opacity:0;
+}
 
-    if (
-      window.innerWidth > 1050 &&
-      menuIsOpen
-    ) {
-      closeMobileMenu();
-    }
-
-  }
-);
+.menu-button[aria-expanded="true"] .menu-lines::after {
+  top:7px;
+  transform:rotate(-45deg);
+}
 
 
 /* =========================================================
