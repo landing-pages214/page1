@@ -1,0 +1,2762 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8d171d">
+
+<title>Sean Keagan — Chef & Hospitality</title>
+
+<meta name="description" content="Sean Keagan — Red Seal Chef, mathematics and hospitality. Precision cooking, thoughtful service and a vision for an exceptional restaurant.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red:#a91e25;
+  --red-dark:#741116;
+  --cream:#f7f0df;
+  --cream-2:#eee2c9;
+  --cream-3:#fffaf0;
+  --ink:#151313;
+  --gold:#d6a94c;
+  --muted:#766f67;
+  --line:rgba(21,19,19,.14);
+
+  --serif:"Libre Baskerville",Georgia,serif;
+  --sans:"DM Sans",Arial,sans-serif;
+  --display:"Oswald",Impact,sans-serif;
+  --mono:"Space Mono",monospace;
+
+  --max:1240px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+
+  --z-ticker:3000;
+  --z-menu:4000;
+  --z-header:5000;
+  --z-bottom:4500;
+  --z-progress:6000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:110px;
+}
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.5;
+  overflow-x:hidden;
+}
+
+body.mobile-menu-open {
+  overflow:hidden;
+}
+
+img {
+  display:block;
+  width:100%;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  font:inherit;
+}
+
+::selection {
+  background:var(--red);
+  color:white;
+}
+
+.container {
+  width:min(calc(100% - 40px),var(--max));
+  margin-inline:auto;
+}
+
+.section {
+  padding:110px 0;
+}
+
+.mono {font-family:var(--mono);}
+.display {font-family:var(--display);}
+.serif {font-family:var(--serif);}
+.red {color:var(--red);}
+.gold {color:var(--gold);}
+
+h1,h2,h3,p {
+  margin-top:0;
+}
+
+h1,h2,h3 {
+  font-family:var(--display);
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:-.035em;
+}
+
+h2 {
+  margin-bottom:0;
+  font-size:clamp(3.2rem,7vw,6.8rem);
+  line-height:.88;
+}
+
+p {
+  margin-bottom:0;
+}
+
+/* NOISE */
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  pointer-events:none;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+/* PROGRESS */
+
+#progress {
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:var(--z-progress);
+  width:0;
+  height:4px;
+  background:linear-gradient(90deg,#ff686e,var(--red),#630b10);
+}
+
+/* TICKER */
+
+.ticker {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:var(--z-ticker);
+  height:30px;
+  overflow:hidden;
+  background:#170c0d;
+  color:white;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  font-family:var(--mono);
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+
+.ticker-track {
+  display:flex;
+  align-items:center;
+  width:max-content;
+  height:100%;
+  animation:ticker 30s linear infinite;
+}
+
+.ticker span {
+  margin-right:55px;
+  white-space:nowrap;
+}
+
+.ticker i {
+  margin-right:12px;
+  color:#ff555c;
+  font-style:normal;
+}
+
+@keyframes ticker {
+  to {transform:translateX(-50%);}
+}
+
+/* HEADER */
+
+.header {
+  position:fixed;
+  top:30px;
+  left:0;
+  right:0;
+  z-index:var(--z-header);
+  height:76px;
+  color:white;
+  transition:background .3s,color .3s,box-shadow .3s;
+}
+
+.header.scrolled {
+  background:rgba(247,240,223,.96);
+  color:var(--ink);
+  box-shadow:0 10px 30px rgba(0,0,0,.1);
+  backdrop-filter:blur(18px);
+}
+
+.nav {
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+/* LOGO */
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  flex-shrink:0;
+}
+
+.logo-badge {
+  position:relative;
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:linear-gradient(145deg,#e33740,#95161d,#681014);
+  color:white;
+  font-family:var(--display);
+  font-size:17px;
+  box-shadow:0 5px 14px rgba(0,0,0,.2);
+}
+
+.logo-text {
+  display:flex;
+  flex-direction:column;
+}
+
+.logo-name {
+  font-family:var(--display);
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+
+.logo-sub {
+  font-family:var(--mono);
+  font-size:7px;
+  opacity:.6;
+}
+
+/* DESKTOP NAV */
+
+.desktop-nav {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.desktop-nav a {
+  font-family:var(--mono);
+  font-size:8px;
+  font-weight:700;
+  text-transform:uppercase;
+  opacity:.75;
+  transition:.2s;
+}
+
+.desktop-nav a:hover {
+  opacity:1;
+  color:var(--red);
+}
+
+/* BUTTONS */
+
+.nav-button,
+.button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(145deg,#e23b44,#97181f);
+  color:white;
+  font-family:var(--mono);
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  box-shadow:0 8px 25px rgba(0,0,0,.2);
+  transition:.25s;
+}
+
+.nav-button {
+  min-height:44px;
+  padding:0 18px;
+  border-radius:8px;
+  font-size:8px;
+}
+
+.button {
+  min-height:55px;
+  padding:0 25px;
+  border-radius:9px;
+  font-size:9px;
+}
+
+.nav-button:hover,
+.button:hover {
+  transform:translateY(-3px);
+  background:linear-gradient(145deg,#f04a52,#ad1d25);
+}
+
+.button.light {
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.45);
+}
+
+/* HAMBURGER */
+
+.menu-button {
+  display:none;
+  position:relative;
+  z-index:var(--z-header);
+  width:46px;
+  height:46px;
+  padding:0;
+  border:1px solid currentColor;
+  border-radius:9px;
+  background:transparent;
+  color:inherit;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.menu-lines {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:20px;
+  height:16px;
+  transform:translate(-50%,-50%);
+}
+
+.menu-lines span,
+.menu-lines::before,
+.menu-lines::after {
+  content:"";
+  position:absolute;
+  left:0;
+  width:100%;
+  height:2px;
+  border-radius:5px;
+  background:currentColor;
+  transition:.3s;
+}
+
+.menu-lines::before {top:0;}
+.menu-lines span {top:7px;}
+.menu-lines::after {top:14px;}
+
+.menu-button[aria-expanded="true"] {
+  color:var(--red);
+  background:var(--cream);
+  border-color:var(--red);
+}
+
+.menu-button[aria-expanded="true"] .menu-lines::before {
+  top:7px;
+  transform:rotate(45deg);
+}
+
+.menu-button[aria-expanded="true"] .menu-lines span {
+  opacity:0;
+}
+
+.menu-button[aria-expanded="true"] .menu-lines::after {
+  top:7px;
+  transform:rotate(-45deg);
+}
+
+/* MOBILE MENU - CORRECTLY IN CSS */
+
+.mobile-menu {
+  position:fixed;
+  inset:0;
+  z-index:var(--z-menu);
+
+  display:flex;
+  align-items:flex-end;
+
+  padding-top:110px;
+
+  background:rgba(12,3,4,.82);
+  backdrop-filter:blur(7px);
+  -webkit-backdrop-filter:blur(7px);
+
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+
+  transition:opacity .3s ease,visibility .3s ease;
+}
+
+.mobile-menu.is-open {
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+
+.mobile-panel {
+  width:100%;
+  max-height:calc(100svh - 110px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+
+  padding:22px 25px calc(30px + env(safe-area-inset-bottom));
+
+  border-radius:25px 25px 0 0;
+
+  background:linear-gradient(145deg,#fffaf0,#f3e7d0);
+  color:var(--ink);
+
+  box-shadow:0 -20px 60px rgba(0,0,0,.3);
+
+  transform:translateY(100%);
+  transition:transform .4s var(--ease);
+}
+
+.mobile-menu.is-open .mobile-panel {
+  transform:translateY(0);
+}
+
+.mobile-panel::before {
+  content:"";
+  display:block;
+  width:42px;
+  height:4px;
+  margin:0 auto 20px;
+  border-radius:999px;
+  background:rgba(21,19,19,.2);
+}
+
+.mobile-panel a {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:60px;
+  padding:13px 0;
+  border-bottom:1px solid rgba(21,19,19,.12);
+  font-family:var(--display);
+  font-size:27px;
+  text-transform:uppercase;
+  transition:.2s;
+}
+
+.mobile-panel a::after {
+  content:"→";
+  color:var(--red);
+  font-family:var(--mono);
+}
+
+.mobile-panel a:hover,
+.mobile-panel a:focus {
+  color:var(--red);
+  padding-left:7px;
+}
+
+/* HERO */
+
+.hero {
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:#2c080b;
+  color:white;
+}
+
+.hero-photo {
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(38,5,7,.98),rgba(55,7,10,.58),rgba(38,5,7,.82)),
+    linear-gradient(0deg,rgba(15,3,4,.94),transparent 55%),
+    url("https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=2200&q=90") center/cover;
+  transform:scale(1.08);
+  animation:heroZoom 16s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  to {transform:scale(1.14);}
+}
+
+.hero-content {
+  position:relative;
+  z-index:5;
+  width:100%;
+  padding:155px 0 175px;
+}
+
+.hero-copy {
+  max-width:900px;
+}
+
+.hero-kicker {
+  margin-bottom:24px;
+  color:#ffd0d1;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  margin:0;
+  font-size:clamp(5rem,12vw,11rem);
+  line-height:.75;
+}
+
+.hero h1 span {
+  display:block;
+}
+
+.hero h1 .outline {
+  color:transparent;
+  -webkit-text-stroke:2px rgba(255,255,255,.78);
+}
+
+.hero h1 .red-word {
+  color:#f05b60;
+}
+
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:34px;
+}
+
+.hero-description {
+  max-width:620px;
+  margin-top:27px;
+  padding-left:16px;
+  border-left:2px solid #ff555c;
+  color:rgba(255,255,255,.62);
+  font-size:13px;
+  line-height:1.85;
+}
+
+.hero-location {
+  margin-top:25px;
+  color:rgba(255,255,255,.4);
+  font-family:var(--mono);
+  font-size:7px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+.hero-bottom {
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:5;
+}
+
+.hero-bottom-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid rgba(255,255,255,.2);
+  background:rgba(20,3,4,.3);
+}
+
+.hero-stat {
+  padding:17px 15px;
+  border-right:1px solid rgba(255,255,255,.16);
+}
+
+.hero-stat strong {
+  display:block;
+  font-family:var(--display);
+  font-size:21px;
+}
+
+.hero-stat span {
+  color:rgba(255,255,255,.5);
+  font-family:var(--mono);
+  font-size:7px;
+  text-transform:uppercase;
+}
+
+/* MARQUEE */
+
+.marquee {
+  overflow:hidden;
+  background:#fffaf0;
+  border-block:1px solid var(--line);
+  color:var(--red);
+  white-space:nowrap;
+}
+
+.marquee-track {
+  display:flex;
+  width:max-content;
+  animation:marquee 24s linear infinite;
+}
+
+.marquee-item {
+  padding:19px 25px;
+  font-family:var(--display);
+  font-size:22px;
+}
+
+.marquee-item span {
+  margin-left:25px;
+  color:var(--gold);
+}
+
+@keyframes marquee {
+  to {transform:translateX(-50%);}
+}
+
+/* INTRO */
+
+.intro {
+  padding:110px 0;
+  background:var(--cream);
+}
+
+.intro-grid {
+  display:grid;
+  grid-template-columns:1fr 1.25fr;
+  gap:80px;
+  align-items:center;
+}
+
+.intro-sign {
+  padding:30px;
+  border-radius:14px;
+  background:linear-gradient(145deg,#ba2229,#801218);
+  color:white;
+  box-shadow:0 20px 45px rgba(88,10,15,.2);
+}
+
+.intro-sign-top,
+.intro-sign-bottom {
+  font-family:var(--mono);
+  font-size:8px;
+  letter-spacing:.12em;
+}
+
+.intro-sign h3 {
+  margin:25px 0;
+  font-size:65px;
+  line-height:.82;
+}
+
+.intro-sign-bottom {
+  padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.25);
+}
+
+.intro-copy p {
+  max-width:630px;
+  margin-top:22px;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.9;
+}
+
+.signature {
+  margin-top:30px;
+  color:var(--red);
+  font-family:var(--serif);
+  font-size:28px;
+  font-style:italic;
+}
+
+/* SECTION HEADINGS */
+
+.section-head {
+  max-width:760px;
+}
+
+.section-head.center {
+  margin-inline:auto;
+  text-align:center;
+}
+
+.section-head.center p {
+  margin-inline:auto;
+}
+
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:20px;
+  color:var(--red);
+  font-family:var(--mono);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+.eyebrow::before {
+  content:"";
+  width:28px;
+  height:3px;
+  background:currentColor;
+}
+
+.section-head p {
+  max-width:620px;
+  margin-top:24px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.85;
+}
+
+/* ABOUT */
+
+.about {
+  background:var(--ink);
+  color:white;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:80px;
+  align-items:center;
+}
+
+.photo-card {
+  overflow:hidden;
+  padding:10px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#c9c9c6,#6e6e6a,#ededeb,#777);
+}
+
+.photo-card-inner {
+  position:relative;
+  overflow:hidden;
+  border-radius:11px;
+}
+
+.photo-card img {
+  aspect-ratio:4/5;
+  object-fit:cover;
+}
+
+.photo-label {
+  position:absolute;
+  left:22px;
+  bottom:22px;
+  padding:10px 13px;
+  border-radius:7px;
+  background:#151010;
+  color:white;
+  font-family:var(--mono);
+  font-size:8px;
+  text-transform:uppercase;
+}
+
+.about h2 {
+  font-size:clamp(3.5rem,7vw,7rem);
+}
+
+.about-copy>p {
+  max-width:610px;
+  margin:28px 0;
+  color:rgba(255,255,255,.6);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.principles {
+  margin-top:35px;
+  border-top:1px solid rgba(255,255,255,.14);
+}
+
+.principle {
+  display:grid;
+  grid-template-columns:45px 1fr;
+  gap:14px;
+  padding:18px 0;
+  border-bottom:1px solid rgba(255,255,255,.14);
+}
+
+.principle-number {
+  color:#ed555b;
+  font-family:var(--mono);
+  font-size:9px;
+}
+
+.principle strong {
+  font-family:var(--display);
+  font-size:19px;
+  text-transform:uppercase;
+}
+
+.principle p {
+  margin-top:5px;
+  color:rgba(255,255,255,.5);
+  font-size:10px;
+}
+
+/* METHOD */
+
+.menu-section {
+  background:var(--cream-2);
+}
+
+.menu-board {
+  margin-top:60px;
+  padding:12px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#bbb,#f5f5f3,#777,#ddd);
+}
+
+.menu-inner {
+  padding:55px;
+  border-radius:11px;
+  background:#1b1515;
+  color:white;
+}
+
+.menu-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:20px;
+  border-bottom:1px solid rgba(255,255,255,.18);
+}
+
+.menu-title {
+  font-family:var(--display);
+  font-size:52px;
+  line-height:.85;
+}
+
+.menu-status {
+  padding:9px 12px;
+  border:1px solid #cc4046;
+  border-radius:5px;
+  color:#ff656b;
+  font-family:var(--mono);
+  font-size:8px;
+}
+
+.menu-columns {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  margin-top:40px;
+}
+
+.menu-item {
+  padding:20px 0;
+  border-bottom:1px dashed rgba(255,255,255,.2);
+}
+
+.menu-item-head {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.menu-item h3 {
+  margin:0;
+  font-size:27px;
+}
+
+.menu-price {
+  color:#ef5b60;
+  font-family:var(--mono);
+  font-size:10px;
+}
+
+.menu-item p {
+  margin-top:8px;
+  color:rgba(255,255,255,.5);
+  font-size:10px;
+  line-height:1.7;
+}
+
+/* EXPERTISE */
+
+.expertise {
+  background:var(--cream);
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:60px;
+}
+
+.card {
+  min-height:310px;
+  padding:30px;
+  border-radius:14px;
+  background:var(--cream-3);
+  border:1px solid var(--line);
+  transition:transform .3s,box-shadow .3s;
+}
+
+.card:hover {
+  transform:translateY(-8px);
+  box-shadow:0 20px 40px rgba(0,0,0,.11);
+}
+
+.card-number {
+  color:var(--red);
+  font-family:var(--mono);
+  font-size:8px;
+}
+
+.card h3 {
+  margin-top:65px;
+  font-size:33px;
+  line-height:.9;
+}
+
+.card p {
+  margin-top:15px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.75;
+}
+
+/* FOOD */
+
+.food-section {
+  background:#ded1b8;
+}
+
+.food-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  grid-template-rows:390px 390px;
+  gap:15px;
+  margin-top:60px;
+}
+
+.food-card {
+  position:relative;
+  overflow:hidden;
+  border-radius:15px;
+  background:#201616;
+}
+
+.food-card:first-child {
+  grid-row:1/3;
+}
+
+.food-card img {
+  height:100%;
+  object-fit:cover;
+  transition:transform .8s;
+}
+
+.food-card:hover img {
+  transform:scale(1.07);
+}
+
+.food-card::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 35%,rgba(15,8,8,.92));
+}
+
+.food-info {
+  position:absolute;
+  left:25px;
+  right:25px;
+  bottom:23px;
+  z-index:2;
+  color:white;
+}
+
+.food-number {
+  margin-bottom:7px;
+  color:#ff676d;
+  font-family:var(--mono);
+  font-size:8px;
+}
+
+.food-info h3 {
+  margin:0;
+  font-size:clamp(28px,4vw,50px);
+  line-height:.85;
+}
+
+.food-info p {
+  margin-top:9px;
+  color:rgba(255,255,255,.6);
+  font-size:10px;
+}
+
+/* LIFE */
+
+.life {
+  background:var(--cream-3);
+}
+
+.life-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:60px;
+}
+
+.life-large,
+.life-small>div {
+  overflow:hidden;
+  border-radius:15px;
+}
+
+.life-large img {
+  height:100%;
+  min-height:600px;
+  object-fit:cover;
+}
+
+.life-small {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.life-small img {
+  height:100%;
+  min-height:290px;
+  object-fit:cover;
+}
+
+/* CAREER */
+
+.career {
+  background:linear-gradient(135deg,#8c171d,#5e0d11);
+  color:white;
+}
+
+.career .eyebrow {
+  color:#ffb5b7;
+}
+
+.career .section-head p {
+  color:rgba(255,255,255,.6);
+}
+
+.timeline {
+  margin-top:60px;
+  border-top:1px solid rgba(255,255,255,.2);
+}
+
+.timeline-row {
+  display:grid;
+  grid-template-columns:150px 1fr 1fr;
+  gap:35px;
+  padding:30px 0;
+  border-bottom:1px solid rgba(255,255,255,.2);
+}
+
+.timeline-label {
+  color:#ff989d;
+  font-family:var(--mono);
+  font-size:8px;
+}
+
+.timeline-row h3 {
+  margin:0;
+  font-size:30px;
+  line-height:.9;
+}
+
+.timeline-row p {
+  color:rgba(255,255,255,.6);
+  font-size:11px;
+  line-height:1.8;
+}
+
+/* VISION */
+
+.vision {
+  position:relative;
+  min-height:720px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+}
+
+.vision-bg {
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(35,6,8,.97),rgba(35,6,8,.65)),
+    url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=2200&q=90") center/cover;
+}
+
+.vision-content {
+  position:relative;
+  z-index:2;
+  max-width:800px;
+}
+
+.vision h2 {
+  font-size:clamp(4rem,8vw,8rem);
+}
+
+.vision p {
+  margin-top:25px;
+  color:rgba(255,255,255,.65);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.quote {
+  margin:35px 0;
+  padding-left:20px;
+  border-left:3px solid #e34a51;
+  font-family:var(--serif);
+  font-size:clamp(1.3rem,3vw,2rem);
+  font-style:italic;
+  line-height:1.45;
+}
+
+/* CONTACT */
+
+.contact {
+  padding:110px 0;
+  background:var(--red);
+  color:white;
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:80px;
+  align-items:center;
+}
+
+.contact .eyebrow {
+  color:#ffd2d2;
+}
+
+.contact h2 {
+  font-size:clamp(4rem,8vw,8rem);
+}
+
+.contact-copy p {
+  max-width:560px;
+  margin-top:25px;
+  color:rgba(255,255,255,.75);
+  font-size:14px;
+  line-height:1.8;
+}
+
+.contact-sign {
+  padding:10px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#d9d9d5,#6f6f6b,#f4f4f0,#858581);
+}
+
+.contact-sign-inner {
+  padding:35px;
+  border-radius:9px;
+  background:#1c1414;
+  text-align:center;
+}
+
+.contact-sign-inner small {
+  font-family:var(--mono);
+  font-size:8px;
+}
+
+.contact-sign-inner h3 {
+  margin:15px 0;
+  color:#f05359;
+  font-size:55px;
+  line-height:.85;
+}
+
+.contact-link {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  min-height:58px;
+  margin-top:10px;
+  padding:0 16px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:6px;
+  color:white;
+  font-family:var(--mono);
+  font-size:8px;
+  text-transform:uppercase;
+}
+
+.contact-link:hover {
+  background:var(--red);
+}
+
+/* FOOTER */
+
+footer {
+  padding:75px 0 25px;
+  background:#160f0f;
+  color:white;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr 1fr;
+  gap:50px;
+  padding-bottom:55px;
+}
+
+.footer-brand p {
+  max-width:320px;
+  margin-top:18px;
+  color:rgba(255,255,255,.5);
+  font-size:10px;
+  line-height:1.8;
+}
+
+.footer-heading {
+  margin-bottom:15px;
+  color:#e7555b;
+  font-family:var(--mono);
+  font-size:8px;
+}
+
+footer a:not(.logo) {
+  display:block;
+  margin:8px 0;
+  color:rgba(255,255,255,.5);
+  font-size:10px;
+}
+
+footer a:hover {
+  color:white;
+}
+
+.footer-bottom {
+  display:flex;
+  justify-content:space-between;
+  padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.35);
+  font-family:var(--mono);
+  font-size:7px;
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .7s ease,transform .7s var(--ease);
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:none;
+}
+
+/* MOBILE BOTTOM NAV */
+
+.bottom-nav {
+  display:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+  .desktop-nav,
+  .nav-button {
+    display:none;
+  }
+
+  .menu-button {
+    display:block;
+  }
+
+  .intro-grid,
+  .about-grid,
+  .contact-grid {
+    grid-template-columns:1fr;
+  }
+
+  .intro-grid {gap:45px;}
+  .about-grid {gap:55px;}
+
+  .cards {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .life-grid {
+    grid-template-columns:1fr;
+  }
+
+  .timeline-row {
+    grid-template-columns:120px 1fr;
+  }
+
+  .timeline-row p {
+    grid-column:2;
+  }
+
+  .footer-grid {
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:650px) {
+  body {
+    padding-bottom:calc(68px + env(safe-area-inset-bottom));
+  }
+
+  .container {
+    width:calc(100% - 30px);
+  }
+
+  .section {
+    padding:80px 0;
+  }
+
+  .header {
+    height:64px;
+  }
+
+  .logo-badge {
+    width:39px;
+    height:39px;
+    font-size:14px;
+  }
+
+  .logo-name {
+    font-size:14px;
+  }
+
+  .logo-sub {
+    display:none;
+  }
+
+  .menu-button {
+    width:44px;
+    height:44px;
+  }
+
+  .hero {
+    min-height:100svh;
+  }
+
+  .hero-photo {
+    background:
+      linear-gradient(180deg,rgba(55,7,10,.55),rgba(55,7,10,.75) 42%,rgba(30,5,7,.99)),
+      url("https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1400&q=90") 68% center/cover;
+  }
+
+  .hero-content {
+    padding:145px 0 150px;
+  }
+
+  .hero-kicker {
+    font-size:7px;
+  }
+
+  .hero h1 {
+    font-size:clamp(4.3rem,20vw,6.3rem);
+    line-height:.77;
+  }
+
+  .hero h1 .outline {
+    -webkit-text-stroke-width:1px;
+  }
+
+  .hero-actions {
+    display:grid;
+    grid-template-columns:1fr;
+    gap:9px;
+    margin-top:28px;
+  }
+
+  .button {
+    width:100%;
+    min-height:52px;
+  }
+
+  .hero-description {
+    margin-top:24px;
+    font-size:11px;
+  }
+
+  .hero-location {
+    font-size:6px;
+  }
+
+  .hero-bottom {
+    bottom:calc(68px + env(safe-area-inset-bottom));
+  }
+
+  .hero-bottom-grid {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .hero-stat {
+    padding:12px 10px;
+  }
+
+  .hero-stat:nth-child(2) {
+    border-right:0;
+  }
+
+  .hero-stat:nth-child(-n+2) {
+    border-bottom:1px solid rgba(255,255,255,.2);
+  }
+
+  .hero-stat strong {
+    font-size:18px;
+  }
+
+  .hero-stat span {
+    font-size:6px;
+  }
+
+  .marquee-item {
+    font-size:18px;
+    padding:15px 20px;
+  }
+
+  .intro-sign {
+    padding:24px;
+  }
+
+  .intro-sign h3 {
+    font-size:50px;
+  }
+
+  .intro-copy p {
+    font-size:13px;
+  }
+
+  .photo-card img {
+    aspect-ratio:1/1.08;
+  }
+
+  .menu-board {
+    margin-top:45px;
+    padding:7px;
+  }
+
+  .menu-inner {
+    padding:30px 20px;
+  }
+
+  .menu-title {
+    font-size:40px;
+  }
+
+  .menu-columns {
+    grid-template-columns:1fr;
+    gap:0;
+    margin-top:25px;
+  }
+
+  .menu-item h3 {
+    font-size:23px;
+  }
+
+  .cards {
+    grid-template-columns:1fr;
+    margin-top:45px;
+  }
+
+  .card {
+    min-height:235px;
+  }
+
+  .card h3 {
+    margin-top:42px;
+  }
+
+  .food-grid {
+    grid-template-columns:1fr;
+    grid-template-rows:repeat(3,300px);
+    margin-top:45px;
+  }
+
+  .food-card:first-child {
+    grid-row:auto;
+  }
+
+  .life-grid {
+    margin-top:45px;
+  }
+
+  .life-large img {
+    min-height:400px;
+  }
+
+  .life-small {
+    gap:8px;
+  }
+
+  .life-small img {
+    min-height:180px;
+  }
+
+  .timeline {
+    margin-top:45px;
+  }
+
+  .timeline-row {
+    grid-template-columns:1fr;
+    gap:10px;
+    padding:24px 0;
+  }
+
+  .timeline-row p {
+    grid-column:auto;
+  }
+
+  .timeline-row h3 {
+    font-size:26px;
+  }
+
+  .vision {
+    min-height:670px;
+  }
+
+  .vision-bg {
+    background:
+      linear-gradient(180deg,rgba(35,6,8,.55),rgba(35,6,8,.98)),
+      url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1400&q=90") center/cover;
+  }
+
+  .vision h2 {
+    font-size:clamp(4rem,17vw,5.5rem);
+  }
+
+  .contact {
+    padding:80px 0;
+  }
+
+  .contact h2 {
+    font-size:clamp(4rem,17vw,6rem);
+  }
+
+  .contact-sign-inner h3 {
+    font-size:44px;
+  }
+
+  .footer-grid {
+    grid-template-columns:1fr 1fr;
+    gap:35px 20px;
+  }
+
+  .footer-brand {
+    grid-column:1/-1;
+  }
+
+  .footer-bottom {
+    flex-direction:column;
+    gap:8px;
+  }
+
+  /* BOTTOM NAV */
+
+  .bottom-nav {
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:var(--z-bottom);
+
+    height:calc(68px + env(safe-area-inset-bottom));
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+
+    padding-bottom:env(safe-area-inset-bottom);
+
+    background:rgba(23,12,12,.97);
+    border-top:1px solid rgba(255,255,255,.14);
+
+    backdrop-filter:blur(18px);
+  }
+
+  .bottom-nav a {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:4px;
+    color:rgba(255,255,255,.5);
+    font-family:var(--mono);
+    font-size:7px;
+    text-transform:uppercase;
+  }
+
+  .bottom-nav a.active {
+    color:white;
+  }
+
+  .bottom-icon {
+    color:#e64c53;
+    font-size:16px;
+  }
+}
+
+/* DESKTOP: NEVER DISPLAY MOBILE OVERLAY */
+
+@media(min-width:1051px) {
+  .mobile-menu {
+    display:none !important;
+  }
+
+  .menu-button {
+    display:none !important;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+
+<!-- TICKER -->
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span><i>●</i> NOW SERVING — SEAN KEAGAN</span>
+    <span><i>✦</i> RED SEAL CHEF</span>
+    <span><i>●</i> PRECISION / TECHNIQUE / HOSPITALITY</span>
+    <span><i>✦</i> DESTINATION DINING</span>
+    <span><i>●</i> NOW SERVING — SEAN KEAGAN</span>
+    <span><i>✦</i> RED SEAL CHEF</span>
+    <span><i>●</i> PRECISION / TECHNIQUE / HOSPITALITY</span>
+    <span><i>✦</i> DESTINATION DINING</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+
+<header class="header" id="header">
+  <div class="container nav">
+
+    <a href="#home" class="logo">
+      <span class="logo-badge">SK</span>
+      <span class="logo-text">
+        <span class="logo-name">SEAN KEAGAN</span>
+        <span class="logo-sub">CHEF · MATHEMATICS · HOSPITALITY</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Desktop navigation">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#cuisine">Cuisine</a>
+      <a href="#career">Journey</a>
+      <a href="#vision">Vision</a>
+    </nav>
+
+    <a href="#contact" class="nav-button">Come Inside →</a>
+
+    <button
+      class="menu-button"
+      id="menuButton"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-controls="mobileMenu"
+      aria-expanded="false"
+    >
+      <span class="menu-lines" aria-hidden="true">
+        <span></span>
+      </span>
+    </button>
+
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+
+  <nav class="mobile-panel" aria-label="Mobile navigation">
+
+    <a href="#home">00 — Home</a>
+    <a href="#about">01 — About</a>
+    <a href="#menu">02 — Method</a>
+    <a href="#expertise">03 — Expertise</a>
+    <a href="#cuisine">04 — Cuisine</a>
+    <a href="#life">05 — Life</a>
+    <a href="#career">06 — Journey</a>
+    <a href="#vision">07 — Vision</a>
+    <a href="#contact">08 — Contact</a>
+
+  </nav>
+</div>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <div class="hero-photo"></div>
+
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-copy">
+
+        <div class="hero-kicker">
+          Red Seal Chef · Mathematics · Hospitality
+        </div>
+
+        <h1>
+          <span>Precision.</span>
+          <span class="outline">With</span>
+          <span class="red-word">Purpose.</span>
+        </h1>
+
+        <div class="hero-actions">
+          <a href="#cuisine" class="button">Explore The Food →</a>
+          <a href="#about" class="button light">Step Inside</a>
+        </div>
+
+        <p class="hero-description">
+          Sean Keagan brings together professional culinary
+          technique, mathematical thinking and serious
+          hospitality — with a long-term ambition to build
+          something exceptional.
+        </p>
+
+        <div class="hero-location">
+          Precision cooking · thoughtful service · ambitious hospitality
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="container">
+      <div class="hero-bottom-grid">
+
+        <div class="hero-stat">
+          <strong>RED SEAL</strong>
+          <span>Culinary Foundation</span>
+        </div>
+
+        <div class="hero-stat">
+          <strong>∑</strong>
+          <span>Mathematical Thinking</span>
+        </div>
+
+        <div class="hero-stat">
+          <strong>01</strong>
+          <span>Long-Term Vision</span>
+        </div>
+
+        <div class="hero-stat">
+          <strong>∞</strong>
+          <span>Curiosity</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- MARQUEE -->
+
+<div class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-item">COOK WITH PURPOSE <span>✦</span></div>
+    <div class="marquee-item">RESPECT THE CRAFT <span>✦</span></div>
+    <div class="marquee-item">MAKE IT MEMORABLE <span>✦</span></div>
+    <div class="marquee-item">HOSPITALITY FIRST <span>✦</span></div>
+    <div class="marquee-item">COOK WITH PURPOSE <span>✦</span></div>
+    <div class="marquee-item">RESPECT THE CRAFT <span>✦</span></div>
+    <div class="marquee-item">MAKE IT MEMORABLE <span>✦</span></div>
+    <div class="marquee-item">HOSPITALITY FIRST <span>✦</span></div>
+  </div>
+</div>
+
+<!-- INTRO -->
+
+<section class="intro">
+  <div class="container">
+    <div class="intro-grid">
+
+      <div class="intro-sign reveal">
+        <div class="intro-sign-top">SEAN KEAGAN / KITCHEN NOTES</div>
+        <h3>GOOD<br>FOOD.</h3>
+        <div class="intro-sign-bottom">
+          TECHNIQUE IS THE FOUNDATION.
+          HOSPITALITY IS THE REASON.
+        </div>
+      </div>
+
+      <div class="intro-copy reveal">
+        <div class="eyebrow">Welcome In</div>
+        <h2>The kitchen is the <span class="red">workshop.</span></h2>
+
+        <p>
+          The best restaurants feel effortless from the dining
+          room. Behind that feeling is discipline: preparation,
+          technique, timing, communication and thousands of
+          small decisions made correctly.
+        </p>
+
+        <p>
+          Sean's approach combines the craft of cooking with
+          an analytical mindset — always asking what can be
+          improved, simplified or made more memorable.
+        </p>
+
+        <div class="signature">— Sean Keagan</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="photo-card reveal">
+        <div class="photo-card-inner">
+          <img
+            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1400&q=90"
+            alt="Professional chef working in a commercial kitchen"
+            loading="lazy"
+          >
+          <div class="photo-label">Kitchen / Discipline / Execution</div>
+        </div>
+      </div>
+
+      <div class="about-copy reveal">
+        <div class="eyebrow">The Philosophy</div>
+        <h2>Attention to <span class="red">detail.</span></h2>
+
+        <p>
+          Great food doesn't need to shout. You feel it in the
+          balance of a sauce, the texture of a perfectly cooked
+          ingredient, the timing of a plate and the confidence
+          of a kitchen that knows exactly what it is doing.
+        </p>
+
+        <div class="principles">
+
+          <div class="principle">
+            <div class="principle-number">01</div>
+            <div>
+              <strong>Respect the fundamentals.</strong>
+              <p>Classical technique creates the freedom to make intelligent decisions.</p>
+            </div>
+          </div>
+
+          <div class="principle">
+            <div class="principle-number">02</div>
+            <div>
+              <strong>Understand the variables.</strong>
+              <p>Temperature, time, texture, acidity and seasoning all matter.</p>
+            </div>
+          </div>
+
+          <div class="principle">
+            <div class="principle-number">03</div>
+            <div>
+              <strong>Stay composed.</strong>
+              <p>Pressure should improve execution, not compromise it.</p>
+            </div>
+          </div>
+
+          <div class="principle">
+            <div class="principle-number">04</div>
+            <div>
+              <strong>Make the guest remember.</strong>
+              <p>Technical excellence matters because it creates a better experience.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+
+<section class="section menu-section" id="menu">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div class="eyebrow">The Method</div>
+      <h2>Think like a <span class="red">chef.</span></h2>
+      <p>
+        Mathematics changed the way Sean approaches problems:
+        identify the variables, understand the system, test the
+        result and refine the process. Cooking adds what numbers
+        cannot — judgment, intuition and human experience.
+      </p>
+    </div>
+
+    <div class="menu-board reveal">
+      <div class="menu-inner">
+
+        <div class="menu-top">
+          <div class="menu-title">KITCHEN<br>NOTES</div>
+          <div class="menu-status">OPEN</div>
+        </div>
+
+        <div class="menu-columns">
+
+          <div>
+            <div class="menu-item">
+              <div class="menu-item-head">
+                <h3>Temperature</h3>
+                <span class="menu-price">001</span>
+              </div>
+              <p>Heat is a tool. Understanding how ingredients respond to it changes everything.</p>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-head">
+                <h3>Timing</h3>
+                <span class="menu-price">002</span>
+              </div>
+              <p>Great ingredients can still fail without the right sequence.</p>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-head">
+                <h3>Texture</h3>
+                <span class="menu-price">003</span>
+              </div>
+              <p>Contrast gives a dish movement and keeps each bite interesting.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="menu-item">
+              <div class="menu-item-head">
+                <h3>Balance</h3>
+                <span class="menu-price">004</span>
+              </div>
+              <p>Acidity, salt, fat, sweetness and bitterness must work together.</p>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-head">
+                <h3>Technique</h3>
+                <span class="menu-price">005</span>
+              </div>
+              <p>Fundamentals create the freedom to create without losing control.</p>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-head">
+                <h3>Judgment</h3>
+                <span class="menu-price">006</span>
+              </div>
+              <p>The final ingredient is knowing when enough is enough.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+
+<section class="section expertise" id="expertise">
+  <div class="container">
+
+    <div class="section-head center reveal">
+      <div class="eyebrow">Culinary Foundation</div>
+      <h2>Built from the <span class="red">basics up.</span></h2>
+      <p>
+        A strong chef is more than someone who can produce
+        a beautiful plate. The craft is built through repetition,
+        standards, service and the ability to make excellence repeatable.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <article class="card reveal">
+        <div class="card-number">01 / TECHNIQUE</div>
+        <h3>Classical<br>Craft</h3>
+        <p>Knife work, stocks, sauces, proteins, vegetables, pastry, heat management and the fundamentals underneath serious cooking.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-number">02 / THINKING</div>
+        <h3>Analytical<br>Mind</h3>
+        <p>Mathematics provides a framework for understanding systems, constraints, measurement and optimization.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-number">03 / SERVICE</div>
+        <h3>Hospitality</h3>
+        <p>The kitchen exists for the guest. Timing, communication, consistency and warmth matter.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-number">04 / DISCIPLINE</div>
+        <h3>Standards</h3>
+        <p>Clean stations, preparation and attention to detail create the conditions for calm, confident service.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-number">05 / LEADERSHIP</div>
+        <h3>The<br>Brigade</h3>
+        <p>Great kitchens depend on people. Standards need to be understood, shared and consistently delivered.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-number">06 / IDENTITY</div>
+        <h3>Point Of<br>View</h3>
+        <p>Technique is the foundation. The next step is developing a recognizable culinary language.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CUISINE -->
+
+<section class="section food-section" id="cuisine">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div class="eyebrow">Cuisine / Selected Work</div>
+      <h2>Food with a <span class="red">point of view.</span></h2>
+      <p>
+        Refined without being precious. Technical without
+        becoming theatrical. The aim is food that feels
+        intentional from the first bite to the final detail.
+      </p>
+    </div>
+
+    <div class="food-grid">
+
+      <article class="food-card reveal">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1500&q=90" alt="Artfully plated culinary dish" loading="lazy">
+        <div class="food-info">
+          <div class="food-number">01 / Composition</div>
+          <h3>Smoke · Acid · Sweet</h3>
+          <p>Bold flavour with enough restraint to let the ingredients speak.</p>
+        </div>
+      </article>
+
+      <article class="food-card reveal">
+        <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1100&q=90" alt="Fine dining dish" loading="lazy">
+        <div class="food-info">
+          <div class="food-number">02 / Texture</div>
+          <h3>Contrast</h3>
+        </div>
+      </article>
+
+      <article class="food-card reveal">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1100&q=90" alt="Chef composed dish" loading="lazy">
+        <div class="food-info">
+          <div class="food-number">03 / Balance</div>
+          <h3>Acidity</h3>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- LIFE -->
+
+<section class="section life" id="life">
+  <div class="container">
+
+    <div class="section-head center reveal">
+      <div class="eyebrow">Beyond The Plate</div>
+      <h2>Life behind <span class="gold">the kitchen.</span></h2>
+      <p>
+        Becoming a great chef happens through reading,
+        training, travelling, studying ingredients,
+        observing other kitchens, making mistakes and
+        returning determined to be better.
+      </p>
+    </div>
+
+    <div class="life-grid">
+
+      <div class="life-large reveal">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1500&q=90" alt="Chef's composed cuisine" loading="lazy">
+      </div>
+
+      <div class="life-small">
+        <div class="reveal">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=90" alt="Professional kitchen preparation" loading="lazy">
+        </div>
+        <div class="reveal">
+          <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=90" alt="Fresh culinary ingredients" loading="lazy">
+        </div>
+        <div class="reveal">
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=90" alt="Restaurant service" loading="lazy">
+        </div>
+        <div class="reveal">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=90" alt="Elegant restaurant interior" loading="lazy">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+
+<section class="section career" id="career">
+  <div class="container">
+
+    <div class="section-head center reveal">
+      <div class="eyebrow">The Journey</div>
+      <h2>Build the skill. <span class="gold">Build the house.</span></h2>
+      <p>
+        The objective is not to collect titles. It is to
+        accumulate enough technical skill, taste, leadership
+        and operational intelligence to earn the responsibility
+        that comes next.
+      </p>
+    </div>
+
+    <div class="timeline">
+
+      <article class="timeline-row reveal">
+        <div class="timeline-label">01 / Foundation</div>
+        <h3>Master The Fundamentals</h3>
+        <p>Build technical fluency until the fundamentals become instinct: sauces, stocks, butchery, pastry, vegetables, fire and seasoning.</p>
+      </article>
+
+      <article class="timeline-row reveal">
+        <div class="timeline-label">02 / Service</div>
+        <h3>Become Exceptional Under Pressure</h3>
+        <p>Learn to execute at speed without allowing speed to lower the standard.</p>
+      </article>
+
+      <article class="timeline-row reveal">
+        <div class="timeline-label">03 / Leadership</div>
+        <h3>Learn To Build A Team</h3>
+        <p>Develop the communication, systems and standards required to make excellence repeatable.</p>
+      </article>
+
+      <article class="timeline-row reveal">
+        <div class="timeline-label">04 / Identity</div>
+        <h3>Develop The Cuisine</h3>
+        <p>Turn technique into a recognizable language of ingredients, flavour, texture and hospitality.</p>
+      </article>
+
+      <article class="timeline-row reveal">
+        <div class="timeline-label">05 / Ownership</div>
+        <h3>Build The House</h3>
+        <p>Create a restaurant with a serious culinary point of view, an exceptional team and an experience guests actively want to return to.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+
+<section class="vision" id="vision">
+  <div class="vision-bg"></div>
+  <div class="container">
+
+    <div class="vision-content reveal">
+      <div class="eyebrow">The Long-Term Vision</div>
+
+      <h2>Not just a restaurant. <span class="red">A destination.</span></h2>
+
+      <p>
+        The long-term ambition is to build a dining room
+        where the technical work happening behind the scenes
+        becomes almost invisible to the guest.
+      </p>
+
+      <p>
+        Every temperature considered. Every sauce balanced.
+        Every movement intentional. Every member of the team
+        contributing to the same standard.
+      </p>
+
+      <div class="quote">
+        “Make it exact enough to be brilliant.
+        Make it human enough to be remembered.”
+      </div>
+
+      <a href="#contact" class="button">Start A Conversation →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="contact-grid">
+
+      <div class="contact-copy reveal">
+        <div class="eyebrow">Come Inside</div>
+        <h2>Let's build <span style="color:#ffd3d3;">something.</span></h2>
+
+        <p>
+          Whether the opportunity is a kitchen, collaboration,
+          mentorship, hospitality project or the next chapter
+          in the journey, serious conversations are always welcome.
+        </p>
+      </div>
+
+      <div class="contact-sign reveal">
+        <div class="contact-sign-inner">
+
+          <small>SEAN KEAGAN / HOSPITALITY</small>
+
+          <h3>SAY<br>HELLO</h3>
+
+          <a href="mailto:hello@seankeagan.com" class="contact-link">
+            <span>Email Sean</span><span>→</span>
+          </a>
+
+          <a href="#career" class="contact-link">
+            <span>Career & Experience</span><span>→</span>
+          </a>
+
+          <a href="#cuisine" class="contact-link">
+            <span>Explore Cuisine</span><span>→</span>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-badge">SK</span>
+          <span class="logo-text">
+            <span class="logo-name">SEAN KEAGAN</span>
+            <span class="logo-sub">CHEF · MATHEMATICS · HOSPITALITY</span>
+          </span>
+        </a>
+
+        <p>
+          Culinary craft, analytical thinking and hospitality —
+          developed with one long-term ambition:
+          to build an exceptional restaurant.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-heading">Explore</div>
+        <a href="#about">About</a>
+        <a href="#menu">Method</a>
+        <a href="#cuisine">Cuisine</a>
+      </div>
+
+      <div>
+        <div class="footer-heading">Journey</div>
+        <a href="#expertise">Expertise</a>
+        <a href="#life">Life</a>
+        <a href="#career">Career</a>
+      </div>
+
+      <div>
+        <div class="footer-heading">Future</div>
+        <a href="#vision">Vision</a>
+        <a href="#contact">Contact</a>
+        <a href="#home">Back To Top ↑</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 KG</span>
+      <span>CRAFT / LOGIC / HOSPITALITY</span>
+    </div>
+
+  </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+
+<nav class="bottom-nav" aria-label="Mobile quick navigation">
+
+  <a href="#home" class="active">
+    <span class="bottom-icon">⌂</span>
+    Home
+  </a>
+
+  <a href="#about">
+    <span class="bottom-icon">◌</span>
+    About
+  </a>
+
+  <a href="#cuisine">
+    <span class="bottom-icon">✦</span>
+    Food
+  </a>
+
+  <a href="#contact">
+    <span class="bottom-icon">→</span>
+    Contact
+  </a>
+
+</nav>
+
+<script>
+"use strict";
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const header = document.getElementById("header");
+const progress = document.getElementById("progress");
+
+const menuButton = document.getElementById("menuButton");
+const mobileMenu = document.getElementById("mobileMenu");
+const mobilePanel = mobileMenu.querySelector(".mobile-panel");
+
+let menuIsOpen = false;
+
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+function openMobileMenu() {
+
+  if (menuIsOpen) return;
+
+  menuIsOpen = true;
+
+  mobileMenu.classList.add("is-open");
+
+  menuButton.setAttribute("aria-expanded", "true");
+  menuButton.setAttribute("aria-label", "Close navigation menu");
+
+  mobileMenu.setAttribute("aria-hidden", "false");
+
+  document.body.classList.add("mobile-menu-open");
+
+}
+
+
+function closeMobileMenu() {
+
+  if (!menuIsOpen) return;
+
+  menuIsOpen = false;
+
+  mobileMenu.classList.remove("is-open");
+
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.setAttribute("aria-label", "Open navigation menu");
+
+  mobileMenu.setAttribute("aria-hidden", "true");
+
+  document.body.classList.remove("mobile-menu-open");
+
+}
+
+
+function toggleMobileMenu() {
+
+  if (menuIsOpen) {
+    closeMobileMenu();
+  } else {
+    openMobileMenu();
+  }
+
+}
+
+
+/* HAMBURGER CLICK */
+
+menuButton.addEventListener("click", function(event) {
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  toggleMobileMenu();
+
+});
+
+
+/* CLOSE WHEN BACKGROUND IS CLICKED */
+
+mobileMenu.addEventListener("click", function(event) {
+
+  if (event.target === mobileMenu) {
+    closeMobileMenu();
+  }
+
+});
+
+
+/* DO NOT CLOSE WHEN PANEL IS CLICKED */
+
+mobilePanel.addEventListener("click", function(event) {
+  event.stopPropagation();
+});
+
+
+/* CLOSE WHEN A NAVIGATION LINK IS CLICKED */
+
+mobilePanel.querySelectorAll("a").forEach(function(link) {
+
+  link.addEventListener("click", function() {
+    closeMobileMenu();
+  });
+
+});
+
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown", function(event) {
+
+  if (event.key === "Escape" && menuIsOpen) {
+
+    closeMobileMenu();
+    menuButton.focus();
+
+  }
+
+});
+
+
+/* CLOSE ON DESKTOP RESIZE */
+
+window.addEventListener("resize", function() {
+
+  if (window.innerWidth > 1050 && menuIsOpen) {
+    closeMobileMenu();
+  }
+
+});
+
+
+/* INITIAL MENU STATE */
+
+mobileMenu.classList.remove("is-open");
+
+mobileMenu.setAttribute("aria-hidden", "true");
+
+menuButton.setAttribute("aria-expanded", "false");
+
+document.body.classList.remove("mobile-menu-open");
+
+
+/* =====================================================
+   HEADER AND SCROLL PROGRESS
+===================================================== */
+
+function updatePageScroll() {
+
+  const scroll = window.scrollY;
+
+  header.classList.toggle("scrolled", scroll > 45);
+
+  const total =
+    document.documentElement.scrollHeight -
+    window.innerHeight;
+
+  const percentage = total > 0
+    ? Math.min(100, Math.max(0, (scroll / total) * 100))
+    : 0;
+
+  progress.style.width = percentage + "%";
+
+}
+
+window.addEventListener("scroll", updatePageScroll, {
+  passive:true
+});
+
+updatePageScroll();
+
+
+/* =====================================================
+   REVEAL ANIMATIONS
+===================================================== */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+  const revealObserver = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+
+        revealObserver.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {
+    threshold:.08,
+    rootMargin:"0px 0px -40px 0px"
+  });
+
+  revealElements.forEach(function(element) {
+    revealObserver.observe(element);
+  });
+
+} else {
+
+  revealElements.forEach(function(element) {
+    element.classList.add("visible");
+  });
+
+}
+
+
+/* =====================================================
+   ACTIVE MOBILE BOTTOM NAV
+===================================================== */
+
+const sections = document.querySelectorAll("main section[id]");
+const bottomLinks = document.querySelectorAll(".bottom-nav a");
+
+if ("IntersectionObserver" in window) {
+
+  const navObserver = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+      if (!entry.isIntersecting) return;
+
+      bottomLinks.forEach(function(link) {
+        link.classList.remove("active");
+      });
+
+      const activeLink = document.querySelector(
+        '.bottom-nav a[href="#' + entry.target.id + '"]'
+      );
+
+      if (activeLink) {
+        activeLink.classList.add("active");
+      }
+
+    });
+
+  }, {
+    rootMargin:"-45% 0px -45% 0px"
+  });
+
+  sections.forEach(function(section) {
+    navObserver.observe(section);
+  });
+
+}
+
+
+/* =====================================================
+   SMOOTH ANCHOR NAVIGATION
+===================================================== */
+
+document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+
+  link.addEventListener("click", function(event) {
+
+    const id = link.getAttribute("href");
+
+    if (!id || id === "#") return;
+
+    const target = document.querySelector(id);
+
+    if (!target) return;
+
+    event.preventDefault();
+
+    if (mobileMenu.contains(link)) {
+      closeMobileMenu();
+    }
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    target.scrollIntoView({
+      behavior:reduceMotion ? "auto" : "smooth",
+      block:"start"
+    });
+
+  });
+
+});
+
+
+/* =====================================================
+   IMAGE FALLBACK
+===================================================== */
+
+document.querySelectorAll("img").forEach(function(img) {
+
+  img.addEventListener("error", function() {
+
+    img.style.background = "#241515";
+    img.style.minHeight = "200px";
+
+  });
+
+});
+
+
+/* =====================================================
+   HERO PARALLAX
+===================================================== */
+
+const heroPhoto = document.querySelector(".hero-photo");
+
+let ticking = false;
+
+function updateHeroParallax() {
+
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    window.innerWidth <= 650
+  ) {
+
+    heroPhoto.style.transform = "";
+    ticking = false;
+    return;
+
+  }
+
+  const scroll = window.scrollY;
+
+  if (scroll < window.innerHeight) {
+
+    heroPhoto.style.transform =
+      "scale(1.08) translateY(" + (scroll * .08) + "px)";
+
+  }
+
+  ticking = false;
+
+}
+
+window.addEventListener("scroll", function() {
+
+  if (!ticking) {
+
+    window.requestAnimationFrame(updateHeroParallax);
+
+    ticking = true;
+
+  }
+
+}, {passive:true});
+
+
+/* =====================================================
+   DESKTOP CARD TILT
+===================================================== */
+
+if (window.matchMedia("(pointer:fine)").matches) {
+
+  document.querySelectorAll(".card, .contact-sign").forEach(function(card) {
+
+    card.addEventListener("mousemove", function(event) {
+
+      const rect = card.getBoundingClientRect();
+
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      const rotateY = ((x / rect.width) - .5) * 4;
+      const rotateX = ((y / rect.height) - .5) * -4;
+
+      card.style.transform =
+        "perspective(900px) rotateX(" + rotateX +
+        "deg) rotateY(" + rotateY +
+        "deg) translateY(-5px)";
+
+    });
+
+    card.addEventListener("mouseleave", function() {
+      card.style.transform = "";
+    });
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
